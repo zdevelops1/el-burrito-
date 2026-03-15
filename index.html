@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taqueria El Burrito | Best Burritos in Sacramento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C8102E;
+  --gold: #F5A623;
+  --dark: #0A0A0A;
+  --card: #141414;
+  --border: rgba(255,255,255,0.07);
+  --text: #F0EDE6;
+  --muted: #888;
+  --display: 'Bebas Neue', sans-serif;
+  --heading: 'Playfair Display', serif;
+  --body: 'DM Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--dark); color: var(--text); font-family: var(--body); font-weight: 300; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 76px;
+  transition: background 0.4s, backdrop-filter 0.4s;
+}
+nav.scrolled { background: rgba(10,10,10,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.nav-logo img { height: 52px; width: 52px; object-fit: contain; border-radius: 50%; }
+.nav-logo-text { font-family: var(--display); font-size: 22px; letter-spacing: 2px; color: #fff; line-height: 1; }
+.nav-logo-text span { color: var(--gold); }
+.nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+.nav-links a { font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta { background: var(--red) !important; color: #fff !important; padding: 10px 22px; border-radius: 4px; font-weight: 600 !important; transition: all 0.2s !important; }
+.nav-cta:hover { background: #a50d26 !important; transform: translateY(-1px); }
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+.hamburger span { width: 24px; height: 2px; background: #fff; display: block; }
+
+/* ===== HERO ===== */
+#hero {
+  position: relative; height: 100vh; min-height: 700px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; text-align: center;
+}
+.hero-bg-img {
+  position: absolute; inset: 0;
+  background-image: url('./assets/BURRITO.jpg');
+  background-size: cover; background-position: center;
+  transform: scale(1.05);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom { 0%{transform:scale(1.05)} 100%{transform:scale(1.12)} }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(10,10,10,0.55) 0%,
+    rgba(10,10,10,0.45) 40%,
+    rgba(10,10,10,0.85) 80%,
+    rgba(10,10,10,1) 100%);
+  z-index: 1;
+}
+.hero-content { position: relative; z-index: 2; max-width: 900px; padding: 0 24px; animation: fadeUp 1.2s cubic-bezier(0.16,1,0.3,1) both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(245,166,35,0.4); padding: 7px 20px; border-radius: 2px; margin-bottom: 28px; animation: fadeUp 1s 0.2s both; }
+.hero-eyebrow::before, .hero-eyebrow::after { content:'✦'; font-size: 8px; }
+.hero-title { font-family: var(--display); font-size: clamp(72px, 12vw, 140px); line-height: 0.88; color: #fff; letter-spacing: 3px; margin-bottom: 24px; animation: fadeUp 1s 0.35s both; text-shadow: 0 4px 40px rgba(0,0,0,0.6); }
+.hero-title .red { color: var(--red); }
+.hero-title .outline { -webkit-text-stroke: 2px rgba(255,255,255,0.3); color: transparent; }
+.hero-sub { font-size: 18px; font-weight: 300; color: rgba(255,255,255,0.75); letter-spacing: 0.5px; margin-bottom: 48px; animation: fadeUp 1s 0.5s both; }
+.hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: fadeUp 1s 0.65s both; }
+.btn-red { background: var(--red); color: #fff; padding: 18px 44px; font-size: 13px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; border-radius: 4px; transition: all 0.25s; display: inline-flex; align-items: center; gap: 10px; }
+.btn-red:hover { background: #a50d26; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,16,46,0.5); }
+.btn-outline { background: transparent; color: #fff; padding: 18px 44px; font-size: 13px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.35); border-radius: 4px; transition: all 0.25s; }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+.scroll-hint { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); animation: fadeUp 1s 1.1s both; }
+.scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, transparent, var(--gold)); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+/* ===== STATS BAR ===== */
+.stats-bar { background: var(--red); padding: 22px 48px; display: flex; justify-content: center; gap: 72px; flex-wrap: wrap; }
+.stat { text-align: center; }
+.stat-num { font-family: var(--display); font-size: 38px; color: #fff; letter-spacing: 2px; }
+.stat-lbl { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.7); font-weight: 600; }
+
+/* ===== SECTION COMMONS ===== */
+section { padding: 100px 48px; }
+.container { max-width: 1280px; margin: 0 auto; }
+.s-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.s-label::before { content:''; width: 30px; height: 1px; background: var(--gold); }
+.s-title { font-family: var(--heading); font-size: clamp(36px, 5vw, 62px); font-weight: 900; line-height: 1.05; color: #fff; margin-bottom: 20px; }
+.s-desc { font-size: 16px; color: var(--muted); line-height: 1.7; max-width: 560px; }
+
+/* ===== ORDER ===== */
+#order { background: linear-gradient(135deg, #0f0f0f 0%, #1a0808 100%); }
+.order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.order-img-wrap { position: relative; }
+.order-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; border: 1px solid rgba(200,16,46,0.2); }
+.order-badge { position: absolute; top: -20px; right: -20px; background: var(--gold); color: #000; width: 95px; height: 95px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--display); font-size: 12px; letter-spacing: 1px; text-align: center; line-height: 1.3; font-weight: 700; box-shadow: 0 8px 30px rgba(245,166,35,0.45); animation: spin 6s ease-in-out infinite alternate; }
+@keyframes spin { 0%{transform:rotate(-12deg) scale(1)} 100%{transform:rotate(-12deg) scale(1.08)} }
+.platforms { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
+.platform { flex: 1; min-width: 150px; background: var(--card); border: 1px solid var(--border); color: #fff; padding: 16px 18px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.25s; display: flex; align-items: center; gap: 12px; }
+.platform:hover { border-color: var(--red); background: rgba(200,16,46,0.1); transform: translateY(-2px); }
+.platform-icon { font-size: 22px; }
+
+/* ===== MENU ===== */
+#menu { background: var(--dark); }
+.menu-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px; }
+.tab { padding: 10px 22px; background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: var(--body); font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border-radius: 4px; transition: all 0.2s; }
+.tab.active, .tab:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+.menu-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: transform 0.3s, border-color 0.3s; cursor: pointer; }
+.menu-card:hover { transform: translateY(-6px); border-color: rgba(200,16,46,0.4); }
+.menu-card-img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+.menu-card-body { padding: 20px; }
+.menu-card-name { font-family: var(--heading); font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.menu-card-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+.menu-card-footer { display: flex; align-items: center; justify-content: space-between; }
+.menu-card-price { font-family: var(--display); font-size: 26px; color: var(--gold); letter-spacing: 1px; }
+.menu-tag { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; background: rgba(200,16,46,0.15); color: var(--red); border: 1px solid rgba(200,16,46,0.3); }
+
+/* ===== LOCATIONS ===== */
+#locations { background: linear-gradient(180deg, var(--dark) 0%, #0d0808 100%); }
+.loc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; margin-top: 60px; }
+.loc-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform 0.3s, border-color 0.3s; }
+.loc-card:hover { transform: translateY(-4px); border-color: rgba(200,16,46,0.3); }
+.loc-img { width: 100%; height: 200px; object-fit: cover; }
+.loc-body { padding: 24px; }
+.loc-name { font-family: var(--heading); font-size: 21px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.loc-addr { font-size: 13px; color: var(--muted); margin-bottom: 18px; line-height: 1.6; }
+.loc-hours { margin-bottom: 20px; }
+.hours-row { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border); color: rgba(255,255,255,0.7); }
+.hours-row:last-child { border-bottom: none; }
+.hours-row .day { color: var(--muted); }
+.loc-status { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 18px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.loc-btns { display: flex; gap: 10px; }
+.loc-btn { flex: 1; padding: 12px; border-radius: 8px; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: all 0.2s; text-align: center; text-decoration: none; display: block; }
+.loc-btn-red { background: var(--red); color: #fff; border: none; }
+.loc-btn-red:hover { background: #a50d26; }
+.loc-btn-ghost { background: transparent; color: #fff; border: 1px solid var(--border); }
+.loc-btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ===== CATERING ===== */
+#catering { background: var(--red); position: relative; overflow: hidden; padding: 100px 48px; }
+#catering::before { content:'CATERING'; position: absolute; top: -20px; left: -10px; font-family: var(--display); font-size: 200px; color: rgba(255,255,255,0.04); line-height: 1; pointer-events: none; }
+.cat-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+.cat-features { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 36px; }
+.cat-feat { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 20px; }
+.cat-feat-icon { font-size: 28px; margin-bottom: 10px; }
+.cat-feat-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+.cat-feat-desc { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+.cat-form { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 40px; backdrop-filter: blur(10px); }
+.cat-form h3 { font-family: var(--heading); font-size: 24px; color: #fff; margin-bottom: 24px; }
+.fg { margin-bottom: 16px; }
+.fg label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+.fg input, .fg textarea, .fg select { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 14px 16px; color: #fff; font-family: var(--body); font-size: 14px; transition: border-color 0.2s; outline: none; }
+.fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--gold); }
+.fg textarea { resize: none; height: 100px; }
+.fg select option { background: #1a0a0a; }
+.fr { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.btn-gold { width: 100%; background: var(--gold); color: #000; padding: 16px; border: none; border-radius: 8px; font-family: var(--body); font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; margin-top: 8px; transition: all 0.25s; }
+.btn-gold:hover { background: #e8941a; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(245,166,35,0.4); }
+
+/* ===== ABOUT ===== */
+#about { background: var(--dark); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+.about-imgs { position: relative; height: 540px; }
+.about-img-big { position: absolute; top: 0; left: 0; width: 70%; aspect-ratio: 3/4; object-fit: cover; border-radius: 16px; }
+.about-img-sm { position: absolute; bottom: 0; right: 0; width: 52%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; border: 4px solid var(--dark); }
+.about-badge { position: absolute; top: 46%; left: 53%; transform: translate(-50%,-50%); background: var(--red); width: 110px; height: 110px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px solid var(--dark); z-index: 2; }
+.about-badge-num { font-family: var(--display); font-size: 38px; color: #fff; line-height: 1; }
+.about-badge-lbl { font-size: 9px; font-weight: 600; letter-spacing: 2px; color: rgba(255,255,255,0.8); text-transform: uppercase; }
+.qualities { display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+.quality { display: flex; align-items: flex-start; gap: 16px; padding: 16px 20px; background: var(--card); border-radius: 12px; border: 1px solid var(--border); }
+.q-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+.q-title { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+.q-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* ===== STAFF STRIP ===== */
+#staff { background: #0d0808; padding: 80px 48px; }
+.staff-label { text-align: center; margin-bottom: 48px; }
+.staff-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.staff-photo { border-radius: 16px; overflow: hidden; aspect-ratio: 3/4; position: relative; }
+.staff-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.staff-photo:hover img { transform: scale(1.05); }
+.staff-photo-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(200,16,46,0.7), transparent); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 20px; }
+.staff-photo:hover .staff-photo-overlay { opacity: 1; }
+.staff-photo-label { font-family: var(--display); font-size: 18px; color: #fff; letter-spacing: 2px; }
+
+/* ===== CONTACT ===== */
+#contact { background: #0a0505; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.contact-list .ci { display: flex; gap: 20px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid var(--border); }
+.contact-list .ci:first-child { border-top: 1px solid var(--border); }
+.ci-icon { width: 44px; height: 44px; flex-shrink: 0; background: rgba(200,16,46,0.1); border: 1px solid rgba(200,16,46,0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.ci-title { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.ci-val { font-size: 15px; color: #fff; }
+.ci-val a { color: var(--gold); }
+.socials { display: flex; gap: 12px; margin-top: 32px; }
+.social { width: 44px; height: 44px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all 0.2s; text-decoration: none; }
+.social:hover { border-color: var(--red); background: rgba(200,16,46,0.1); transform: translateY(-2px); }
+.contact-form-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 40px; }
+.contact-form-box h3 { font-family: var(--heading); font-size: 28px; color: #fff; margin-bottom: 8px; }
+.contact-form-box p { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+.cfg { margin-bottom: 16px; }
+.cfg label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.cfg input, .cfg textarea, .cfg select { width: 100%; background: var(--dark); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; color: #fff; font-family: var(--body); font-size: 14px; outline: none; transition: border-color 0.2s; }
+.cfg input:focus, .cfg textarea:focus { border-color: var(--gold); }
+.cfg select option { background: #1a0a0a; }
+.cfg textarea { resize: none; height: 120px; }
+
+/* ===== FOOTER ===== */
+footer { background: #050505; border-top: 1px solid var(--border); padding: 40px 48px; }
+.footer-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.footer-logo { display: flex; align-items: center; gap: 12px; }
+.footer-logo img { height: 40px; width: 40px; object-fit: contain; border-radius: 50%; }
+.footer-logo-text { font-family: var(--display); font-size: 22px; letter-spacing: 2px; color: #fff; }
+.footer-logo-text span { color: var(--gold); }
+.footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+.footer-links a { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); transition: color 0.2s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-copy { font-size: 12px; color: var(--muted); }
+.footer-copy span { color: var(--red); }
+
+/* ===== REVEAL ===== */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+
+/* ===== MOBILE ===== */
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open { display: flex; flex-direction: column; position: fixed; inset: 0; top: 76px; background: rgba(10,10,10,0.98); padding: 40px 24px; gap: 24px; z-index: 99; }
+  .nav-links.open a { font-size: 18px; }
+  section { padding: 72px 24px; }
+  .order-grid, .cat-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .stats-bar { gap: 32px; padding: 20px 24px; }
+  .about-imgs { height: 380px; }
+  #catering { padding: 72px 24px; }
+  .cat-features { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .fr { grid-template-columns: 1fr; }
+  .staff-photos { grid-template-columns: repeat(2, 1fr); }
+  .loc-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">
+    <img src="./assets/EL_BURRITO_LOGO.jpg" alt="El Burrito Logo">
+    <div class="nav-logo-text">EL <span>BURRITO</span></div>
+  </div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#order">Order</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#catering">Catering</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#order" class="nav-cta">Order Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Est. 1998 · Sacramento, CA · 6 Locations</div>
+    <h1 class="hero-title">
+      BEST<br>
+      <span class="red">BURRITOS</span><br>
+      <span class="outline">IN SAC</span>
+    </h1>
+    <p class="hero-sub">Authentic Mexican food made fresh daily — from our family to yours</p>
+    <div class="hero-btns">
+      <a href="#order" class="btn-red">🌮 Order Online Now</a>
+      <a href="#menu" class="btn-outline">Explore the Menu</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">6</div><div class="stat-lbl">Locations</div></div>
+  <div class="stat"><div class="stat-num">25+</div><div class="stat-lbl">Years Serving Sac</div></div>
+  <div class="stat"><div class="stat-num">4.5★</div><div class="stat-lbl">Yelp Rating</div></div>
+  <div class="stat"><div class="stat-num">50+</div><div class="stat-lbl">Menu Items</div></div>
+</div>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="order-grid container reveal">
+    <div class="order-img-wrap">
+      <img class="order-img" src="./assets/CARNE_ASADA_FRIES.jpg" alt="Carne Asada Fries">
+      <div class="order-badge">ORDER<br>NOW<br>ONLINE</div>
+    </div>
+    <div class="reveal d1">
+      <div class="s-label">Skip the Wait</div>
+      <h2 class="s-title">Hot. Fresh.<br><em style="color:var(--red);font-style:normal">Delivered.</em></h2>
+      <p class="s-desc" style="margin-bottom:36px">Order pickup or delivery straight from your phone. Choose your nearest location and we'll have it ready when you are.</p>
+      <div class="platforms">
+        <a href="https://order.online/store/TaqueriaElBurrito-93437?delivery=true" target="_blank" class="platform"><span class="platform-icon">🚗</span><span>DoorDash</span></a>
+        <a href="https://www.ubereats.com/store/el-burrito-taqueria-natomas/s4mpa-GdSI-nPiI5ZJQEzQ" target="_blank" class="platform"><span class="platform-icon">🛵</span><span>Uber Eats</span></a>
+        <a href="https://order.online/store/TaqueriaElBurrito-93437?pickup=true" target="_blank" class="platform"><span class="platform-icon">🌮</span><span>Order Direct</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="reveal">
+      <div class="s-label">What We Serve</div>
+      <h2 class="s-title">Our <em style="font-style:italic;color:var(--gold)">Menu</em></h2>
+      <p class="s-desc" style="margin-bottom:40px">Fresh ingredients, authentic recipes, made-to-order every time. Don't forget the salsa bar.</p>
+    </div>
+    <div class="menu-tabs reveal d1" id="menu-tabs"></div>
+    <div class="menu-grid" id="menu-grid"></div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations">
+  <div class="container">
+    <div class="reveal">
+      <div class="s-label">Find Us</div>
+      <h2 class="s-title">6 Locations<br><em style="font-style:italic;color:var(--gold)">Near You</em></h2>
+      <p class="s-desc">From Natomas to Auburn — Sacramento covered.</p>
+    </div>
+    <div class="loc-grid" id="loc-grid"></div>
+  </div>
+</section>
+
+<!-- CATERING -->
+<section id="catering">
+  <div class="cat-inner">
+    <div class="reveal">
+      <div class="s-label" style="color:#fff">Catering</div>
+      <h2 class="s-title" style="color:#fff">Feed Your<br><span style="opacity:0.8;font-style:italic">Whole Crew</span></h2>
+      <p class="s-desc" style="color:rgba(255,255,255,0.72);margin-bottom:0">From birthday parties to corporate lunches — El Burrito brings authentic flavors to you. Minimum 20 guests.</p>
+      <div class="cat-features">
+        <div class="cat-feat"><div class="cat-feat-icon">🎉</div><div class="cat-feat-title">Parties & Events</div><div class="cat-feat-desc">Birthdays, quinceañeras, graduations</div></div>
+        <div class="cat-feat"><div class="cat-feat-icon">🏢</div><div class="cat-feat-title">Corporate</div><div class="cat-feat-desc">Office lunches, team events, meetings</div></div>
+        <div class="cat-feat"><div class="cat-feat-icon">💒</div><div class="cat-feat-title">Weddings</div><div class="cat-feat-desc">Receptions and rehearsal dinners</div></div>
+        <div class="cat-feat"><div class="cat-feat-icon">🚐</div><div class="cat-feat-title">On-Site Setup</div><div class="cat-feat-desc">We come to you anywhere in Sacramento</div></div>
+      </div>
+    </div>
+    <div class="cat-form reveal d2">
+      <h3>Request a Quote</h3>
+      <div class="fr">
+        <div class="fg"><label>Your Name</label><input type="text" placeholder="Maria Garcia"></div>
+        <div class="fg"><label>Phone</label><input type="tel" placeholder="(916) 555-0000"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Event Date</label><input type="date"></div>
+        <div class="fg"><label>Guest Count</label><select><option>20–50 guests</option><option>50–100 guests</option><option>100–200 guests</option><option>200+ guests</option></select></div>
+      </div>
+      <div class="fg"><label>Event Type</label><select><option>Birthday / Quinceañera</option><option>Corporate Event</option><option>Wedding</option><option>Graduation</option><option>Other</option></select></div>
+      <div class="fg"><label>Message</label><textarea placeholder="Tell us about your event — location, time, special requests..."></textarea></div>
+      <button class="btn-gold" onclick="this.textContent='Request Sent! We\'ll Call You Soon ✓';this.style.background='#2a9d5c'">Send Catering Request →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid container">
+    <div class="about-imgs reveal">
+      <img class="about-img-big" src="./assets/ASADA_PLATE.jpg" alt="Carne Asada Plate">
+      <img class="about-img-sm" src="./assets/AGUAS_FESCAS.jpg" alt="Fresh Drinks">
+      <div class="about-badge">
+        <div class="about-badge-num">25+</div>
+        <div class="about-badge-lbl">Years</div>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <div class="s-label">Our Story</div>
+      <h2 class="s-title">Made With<br><em style="color:var(--red)">Heart</em></h2>
+      <p class="s-desc">El Burrito Taqueria has been a Sacramento staple for over 25 years. What started as one location has grown to six — each one serving the same authentic Mexican recipes with fresh, high-quality ingredients and a legendary salsa bar. We're not a chain. We're your neighborhood taqueria, just bigger.</p>
+      <div class="qualities">
+        <div class="quality"><div class="q-icon">🌶️</div><div><div class="q-title">Fresh Salsa Bar</div><div class="q-desc">House-made salsas crafted fresh daily — salsa verde, habanero, roja, and more.</div></div></div>
+        <div class="quality"><div class="q-icon">🥩</div><div><div class="q-title">Quality Ingredients</div><div class="q-desc">Only the freshest meats and produce — every order made fresh to order.</div></div></div>
+        <div class="quality"><div class="q-icon">🏠</div><div><div class="q-title">Community Roots</div><div class="q-desc">Born in Sacramento. Six locations, one family, 25+ years of serving our neighbors.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section id="staff">
+  <div class="container">
+    <div class="staff-label reveal">
+      <div class="s-label" style="justify-content:center">Our Team</div>
+      <h2 class="s-title" style="text-align:center">The People Behind<br><em style="font-style:italic;color:var(--gold)">Every Plate</em></h2>
+    </div>
+    <div class="staff-photos reveal d1">
+      <div class="staff-photo">
+        <img src="./assets/IMG_1185_2.jpg" alt="El Burrito Natomas Team">
+        <div class="staff-photo-overlay"><div class="staff-photo-label">Natomas</div></div>
+      </div>
+      <div class="staff-photo">
+        <img src="./assets/IMG_1186_2.jpg" alt="El Burrito DOCO Team">
+        <div class="staff-photo-overlay"><div class="staff-photo-label">DOCO</div></div>
+      </div>
+      <div class="staff-photo">
+        <img src="./assets/IMG_1187_2.jpg" alt="El Burrito DOCO Team">
+        <div class="staff-photo-overlay"><div class="staff-photo-label">DOCO</div></div>
+      </div>
+      <div class="staff-photo">
+        <img src="./assets/IMG_1189_2.jpg" alt="El Burrito Auburn Team">
+        <div class="staff-photo-overlay"><div class="staff-photo-label">Auburn</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid container">
+    <div class="reveal">
+      <div class="s-label">Reach Us</div>
+      <h2 class="s-title">Get In<br><em style="color:var(--gold)">Touch</em></h2>
+      <p class="s-desc" style="margin-bottom:36px">Questions about catering, hours, or anything else? We'd love to hear from you.</p>
+      <div class="contact-list">
+        <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-title">Natomas</div><div class="ci-val"><a href="tel:9164194333">(916) 419-4333</a></div></div></div>
+        <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-title">Del Paso</div><div class="ci-val"><a href="tel:9169008014">(916) 900-8014</a></div></div></div>
+        <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-title">DOCO Downtown</div><div class="ci-val"><a href="tel:9162657765">(916) 265-7765</a></div></div></div>
+        <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-title">Roseville</div><div class="ci-val"><a href="tel:9165407166">(916) 540-7166</a></div></div></div>
+        <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-title">Davis</div><div class="ci-val"><a href="tel:5307561606">(530) 756-1606</a></div></div></div>
+        <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-title">Auburn</div><div class="ci-val"><a href="tel:5307454300">(530) 745-4300</a></div></div></div>
+      </div>
+      <div class="socials">
+        <a href="https://www.elburritotaq.com" class="social" target="_blank">🌐</a>
+        <a href="#" class="social">📸</a>
+        <a href="#" class="social">👍</a>
+        <a href="#" class="social">⭐</a>
+      </div>
+    </div>
+    <div class="contact-form-box reveal d1">
+      <h3>Send a Message</h3>
+      <p>We typically reply within a few hours during business hours.</p>
+      <div class="cfg"><label>Name</label><input type="text" placeholder="Your name"></div>
+      <div class="cfg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      <div class="cfg"><label>Which Location?</label>
+        <select>
+          <option>Natomas — 4730 Natomas Blvd</option>
+          <option>Del Paso — 1601 Del Paso Blvd</option>
+          <option>DOCO — 405 K Street</option>
+          <option>Roseville — 1850 Douglas Blvd</option>
+          <option>Davis — 223 F St</option>
+          <option>Auburn — 13446 Lincoln Way</option>
+          <option>General Inquiry</option>
+        </select>
+      </div>
+      <div class="cfg"><label>Message</label><textarea placeholder="How can we help?"></textarea></div>
+      <button onclick="this.textContent='Message Sent! ✓';this.style.background='#2a9d5c'" style="width:100%;background:var(--red);color:#fff;padding:16px;border:none;border-radius:8px;font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.25s;margin-top:8px">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="./assets/EL_BURRITO_LOGO.jpg" alt="El Burrito">
+      <div class="footer-logo-text">EL <span>BURRITO</span> TAQUERIA</div>
+    </div>
+    <div class="footer-links">
+      <a href="#menu">Menu</a>
+      <a href="#locations">Locations</a>
+      <a href="#catering">Catering</a>
+      <a href="https://www.elburritotaq.com/now-hiring" target="_blank">Now Hiring</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 <span>Taqueria El Burrito</span>. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+// MENU DATA with real photos
+const cats = ["All", "Tacos", "Burritos", "Quesadillas", "Mariscos", "Specialty", "Drinks"];
+const items = [
+  { name:"Regular Taco", cat:"Tacos", price:"$3.70", desc:"Meat, onions, cilantro and salsa. Your choice of protein.", tag:"Fan Fave", img:"./assets/TACOS_.jpg" },
+  { name:"Super Soft Taco", cat:"Tacos", price:"$7.45", desc:"Meat, cheese, sour cream, guacamole, salsa, lettuce and tomatoes.", tag:"", img:"./assets/TACOS_.jpg" },
+  { name:"Shrimp Soft Taco", cat:"Tacos", price:"$5.50", desc:"Shrimp, bell peppers, onions, lettuce and tomatoes.", tag:"", img:"./assets/TACOS_.jpg" },
+  { name:"Super Burrito", cat:"Burritos", price:"$14.95", desc:"Meat, rice, beans, salsa, sour cream, guacamole and cheese.", tag:"Best Seller", img:"./assets/BURRITO.jpg" },
+  { name:"Jumbo Burrito", cat:"Burritos", price:"$15.70", desc:"Meat, rice, beans, salsa, sour cream, guac, cheese, lettuce and tomatoes.", tag:"", img:"./assets/BURRITO.jpg" },
+  { name:"California Burrito", cat:"Burritos", price:"$15.70", desc:"Meat, rice, beans, potatoes, cheese, salsa, sour cream and avocado.", tag:"Popular", img:"./assets/BURRITO.jpg" },
+  { name:"Chimichanga", cat:"Burritos", price:"$15.70", desc:"Deep-fried burrito with meat, rice, beans, cheese, salsa, sour cream and guacamole.", tag:"", img:"./assets/CHIMICHANGA.jpg" },
+  { name:"Giant Quesadilla", cat:"Quesadillas", price:"$14.95", desc:"Flour tortilla, meat, melted cheese, guacamole, sour cream, lettuce and salsa.", tag:"Popular", img:"./assets/QUESADILLA_.jpg" },
+  { name:"Super Quesadilla", cat:"Quesadillas", price:"$12.45", desc:"Meat, melted cheese, guacamole, sour cream, lettuce and salsa.", tag:"", img:"./assets/QUESADILLA_.jpg" },
+  { name:"Camarones a la Diabla", cat:"Mariscos", price:"$22.45", desc:"Sautéed shrimp in a chipotle hot sauce with rice and beans.", tag:"🔥 Spicy", img:"./assets/CAMARONES_ALA_DIABLA.jpg" },
+  { name:"Carne Asada Plate", cat:"Specialty", price:"$21.20", desc:"Thin grilled sirloin steaks with rice, beans, tortillas and fresh guacamole.", tag:"", img:"./assets/ASADA_PLATE.jpg" },
+  { name:"Carne Asada Fries", cat:"Specialty", price:"$16.20", desc:"French fries with carne asada, beans, cheese, sour cream, guacamole and salsa.", tag:"Must Try", img:"./assets/CARNE_ASADA_FRIES.jpg" },
+  { name:"Aguas Frescas", cat:"Drinks", price:"$3.70", desc:"Horchata, agua de jamaica, tamarindo and more. Made in-house fresh daily.", tag:"Fresh Made", img:"./assets/AGUAS_FESCAS.jpg" },
+];
+
+// LOCATIONS DATA with real location photos
+const locs = [
+  { name:"Natomas", addr:"4730 Natomas Blvd Ste 170\nSacramento, CA 95835", phone:"(916) 419-4333", hours:[{d:"Mon – Thu",t:"9:00 AM – 9:30 PM"},{d:"Fri – Sat",t:"9:00 AM – 10:30 PM"},{d:"Sunday",t:"9:00 AM – 9:30 PM"}], orderUrl:"https://order.online/store/TaqueriaElBurrito-93437?pickup=true", mapsUrl:"https://maps.google.com/?q=4730+Natomas+Blvd+Sacramento", open:true, img:"./assets/EL_BURRITO_SIGN.jpg" },
+  { name:"Del Paso Blvd", addr:"1601 Del Paso Blvd\nSacramento, CA 95815", phone:"(916) 900-8014", hours:[{d:"Mon – Sun",t:"9:00 AM – 10:00 PM"}], orderUrl:"#order", mapsUrl:"https://maps.google.com/?q=1601+Del+Paso+Blvd+Sacramento", open:true, img:"./assets/DEL_PASO_LOCATION.jpg" },
+  { name:"DOCO Downtown", addr:"405 K Street Ste 220\nSacramento, CA 95814", phone:"(916) 265-7765", hours:[{d:"Mon – Thu",t:"9:00 AM – 9:30 PM"},{d:"Fri – Sat",t:"9:00 AM – 10:30 PM"},{d:"Sunday",t:"9:00 AM – 9:30 PM"}], orderUrl:"https://taqueriaelburrito6.hrpos.heartland.us/order", mapsUrl:"https://maps.google.com/?q=405+K+Street+Sacramento", open:true, img:"./assets/DOCO_LOCATION.jpg" },
+  { name:"Roseville", addr:"1850 Douglas Blvd Ste 510\nRoseville, CA 95661", phone:"(916) 540-7166", hours:[{d:"Mon – Thu",t:"9:00 AM – 9:30 PM"},{d:"Fri – Sat",t:"9:00 AM – 10:30 PM"},{d:"Sunday",t:"9:00 AM – 9:30 PM"}], orderUrl:"#order", mapsUrl:"https://maps.google.com/?q=1850+Douglas+Blvd+Roseville", open:true, img:"./assets/EL_BURRITO_SIGN.jpg" },
+  { name:"Davis", addr:"223 F St\nDavis, CA 95616", phone:"(530) 756-1606", hours:[{d:"Mon – Thu",t:"9:00 AM – 9:30 PM"},{d:"Fri – Sat",t:"9:00 AM – 10:30 PM"},{d:"Sunday",t:"9:00 AM – 9:30 PM"}], orderUrl:"#order", mapsUrl:"https://maps.google.com/?q=223+F+St+Davis+CA", open:true, img:"./assets/DAVIS_LOCATION.jpg" },
+  { name:"Auburn", addr:"13446 Lincoln Way\nAuburn, CA 95603", phone:"(530) 745-4300", hours:[{d:"Mon – Thu",t:"9:00 AM – 9:30 PM"},{d:"Fri – Sat",t:"9:00 AM – 10:30 PM"},{d:"Sunday",t:"9:00 AM – 9:30 PM"}], orderUrl:"#order", mapsUrl:"https://maps.google.com/?q=13446+Lincoln+Way+Auburn+CA", open:false, img:"./assets/AUBURN_LOCAITON.jpg" },
+];
+
+// Render menu tabs
+const tabsEl = document.getElementById('menu-tabs');
+cats.forEach((c,i) => { tabsEl.innerHTML += `<button class="tab${i===0?' active':''}" onclick="filterMenu('${c}',this)">${c}</button>`; });
+
+function renderMenu(filter='All') {
+  const g = document.getElementById('menu-grid');
+  g.innerHTML = '';
+  items.filter(it => filter==='All' || it.cat===filter).forEach(it => {
+    g.innerHTML += `<div class="menu-card"><img class="menu-card-img" src="${it.img}" alt="${it.name}" loading="lazy"><div class="menu-card-body"><div class="menu-card-name">${it.name}</div><div class="menu-card-desc">${it.desc}</div><div class="menu-card-footer"><div class="menu-card-price">${it.price}</div>${it.tag?`<div class="menu-tag">${it.tag}</div>`:''}</div></div></div>`;
+  });
+}
+renderMenu();
+function filterMenu(c, btn) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(c);
+}
+
+// Render locations
+const locGrid = document.getElementById('loc-grid');
+locs.forEach((l,i) => {
+  locGrid.innerHTML += `<div class="loc-card reveal d${i%3}"><img class="loc-img" src="${l.img}" alt="${l.name}"><div class="loc-body"><div class="loc-status"><div class="dot" style="background:${l.open?'#4ade80':'#ef4444'}"></div><span style="color:${l.open?'#4ade80':'#ef4444'};font-size:12px;font-weight:600;letter-spacing:1px">${l.open?'Open Now':'Closed'}</span></div><div class="loc-name">${l.name}</div><div class="loc-addr">📍 ${l.addr.replace('\n','<br>')}<br>📞 <a href="tel:${l.phone.replace(/\D/g,'')}" style="color:var(--gold)">${l.phone}</a></div><div class="loc-hours">${l.hours.map(h=>`<div class="hours-row"><span class="day">${h.d}</span><span>${h.t}</span></div>`).join('')}</div><div class="loc-btns"><a href="${l.orderUrl}" target="_blank" class="loc-btn loc-btn-red">Order Here</a><a href="${l.mapsUrl}" target="_blank" class="loc-btn loc-btn-ghost">Directions</a></div></div></div>`;
+});
+
+// Nav scroll
+window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', scrollY>60); });
+
+// Mobile menu
+function toggleMenu() { document.getElementById('nav-links').classList.toggle('open'); }
+
+// Reveal on scroll
+const obs = new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('visible')), {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
